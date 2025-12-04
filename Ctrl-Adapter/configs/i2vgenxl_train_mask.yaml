@@ -1,0 +1,67 @@
+# ==================== 1. set up data paths ==================== #
+
+# Path where all training checkpoints will be stored
+DATA_PATH: /root/Ctrl-Adapter
+
+# Path to video frames (pisabench format)
+frames_path: /root/data/pisabench/real
+
+# Path to SAM2 mask outputs
+masks_path: /root/sam2_outputs
+
+# Batch size per gpu (use gradient accumulation for effective larger batch)
+train_batch_size: 1
+
+# Resize input to 512x512 for ControlNet
+use_size_512: True 
+
+# Training resolution
+height: 512
+width: 512 
+
+# Video settings - 16 frames per sample
+n_sample_frames: 16
+output_fps: 16
+
+# Sampling settings - sample every 5th frame (120fps / 5 = 24fps effective)
+frame_skip: 5  # Sample every Nth frame from 120fps video -> 24fps output
+
+# Data type
+input_data_type: videos
+eval_input_type: frames
+
+
+# ==================== 2. Ctrl-Adapter configurations ==================== #
+
+model_name: i2vgenxl
+
+# I2VGen-XL image embedding dimension is 1024
+cross_attention_dim: 1024
+
+# Adapter architecture
+add_spatial_resnet: True
+add_temporal_resnet: True
+add_spatial_transformer: True
+add_temporal_transformer: True
+
+# Number of blocks
+num_blocks: 1
+
+# Adapter locations
+adapter_locations: [A, B, C, D, M]
+num_adapters_per_location: 3
+
+# ControlNet parameters
+skip_conv_in: False
+skip_time_emb: False
+fixed_controlnet_timestep: -1
+
+
+# ==================== 3. Control type configuration ==================== #
+
+# Using depth controlnet for mask conditioning (masks are similar to depth maps)
+control_types: [depth]
+
+# No mixed control types - we only use masks
+mixed_control_types_training: [] 
+
